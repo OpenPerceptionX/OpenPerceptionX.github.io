@@ -1,0 +1,304 @@
+/* Reuse shared Tailwind definitions without emitting global project rules. */
+@reference "../../../globals.css";
+.softskill-root {
+  --o-blue: #00a0e8;
+  --o-light-blue: #53c2f0;
+  --o-dark-blue: #0c318f;
+  --mgray: #76777B;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: #0d0d0d;
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+}
+
+.softskill-root {
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark.softskill-root, .softskill-root.dark {
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  .softskill-root a,
+  .softskill-root span,
+  .softskill-root Button,
+  .softskill-root Link {
+    @apply transition delay-100 duration-200;
+  }
+}
+.softskill-root .animated-underline {
+  border-bottom: 1px solid transparent;
+  @apply transition delay-100 duration-200;
+}
+.softskill-root .animated-underline:hover {
+  @apply border-b-inherit;
+}
+.softskill-root .loading {
+  @apply bg-gradient-to-br from-[#FF668C] via-[#FF668C] to-[#FF668C];
+}
+.softskill-root .color-text-1 {
+  max-width: 100%;
+  width: fit-content;
+  background-image: linear-gradient(
+    120deg,
+    #eaf4ff 0%,
+    #8fd3ff 28%,
+    #ffffff 50%,
+    #7ec8ff 72%,
+    #d9eeff 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: softskill-title-flow 6s ease-in-out infinite;
+}
+
+@keyframes softskill-title-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.softskill-root .fade-in {
+  transition: opacity 1.5s ease;
+}
+
+.softskill-root .fade-out {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.softskill-root .flex-dings {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+  margin-bottom: 20px;
+}
+
+.softskill-root svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Avoid global video scale — it shrinks visuals without fixing layout box and breaks mobile alignment. */
+.softskill-root video {
+  max-width: 100%;
+}
+
+.softskill-root button[data-slot="carousel-previous"] {
+  left: -16px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
+}
+
+.softskill-root button[data-slot="carousel-next"] {
+  right: -16px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
+}
+
+.softskill-root .video-inner {
+  position: relative;
+  video {
+    width: 60%;
+    margin: 0 auto;
+  }
+  .inner-m {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 100%;
+
+    transform: translateX(-50%);
+  }
+  margin: 0 auto;
+}
+
+.softskill-root .bd {
+  background: #bbbbbb;
+  height: 10px;
+  margin: 10px 0;
+}
+.softskill-root .carouselItem {
+  .card {
+    height: 540px;
+    padding: 40px 4px !important;
+    box-sizing: border-box;
+    .cardContent {
+      width: 100%;
+      height: 100%;
+      p,
+      video {
+        width: 100%;
+        height: 100%;
+      }
+      .bg-card {
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+/* User study carousel: make card ratio match landscape videos */
+.softskill-root .user-study-carousel .carouselItem .card {
+  height: auto;
+  padding: 12px 4px !important;
+}
+
+.softskill-root .user-study-carousel .carouselItem .card .cardContent {
+  height: auto;
+}
+
+.softskill-root .user-study-carousel .carouselItem .card .cardContent video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/*
+ * WeChat / iOS WebView: <video> often fails to paint when ancestors use opacity,
+ * transform, or filter. Use a dimming overlay (::after) instead of lowering card opacity.
+ */
+.softskill-root .user-study-carousel [data-slot="carousel-item"] .card {
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: box-shadow 260ms ease;
+}
+
+.softskill-root .user-study-carousel [data-slot="carousel-item"]:not([data-active="true"]) .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 260ms ease;
+}
+
+.softskill-root .user-study-carousel [data-slot="carousel-item"][data-active="true"] .card {
+  z-index: 2;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 20px 42px rgba(0, 0, 0, 0.55);
+}
+
+.softskill-root .user-study-carousel [data-slot="carousel-item"]:not([data-active="true"]) .card {
+  box-shadow: none;
+}
+
+.softskill-root .user-study-carousel [data-slot="carousel-item"] .card .cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.softskill-root .user-study-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  font-family: "Exo 2", "Avenir Next", "Segoe UI", sans-serif;
+  text-shadow: 0 1px 8px rgba(10, 20, 45, 0.35);
+}
+
+.softskill-root .user-study-label .label-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb7e8;
+  opacity: 0.95;
+}
+
+.softskill-root .user-study-label .label-task {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  color: #eef4ff;
+}
+
+.softskill-root .user-study-label .label-phase {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: #7f97c8;
+  opacity: 0.95;
+}
+
+@media (min-width: 768px) {
+  .softskill-root .user-study-label .label-type {
+    font-size: 11px;
+  }
+
+  .softskill-root .user-study-label .label-task {
+    font-size: 20px;
+  }
+
+  .softskill-root .user-study-label .label-phase {
+    font-size: 12px;
+  }
+}
+
+/* Mobile: keep arrows on-screen; card/video avoid transform (see WeChat note above) */
+@media (max-width: 767px) {
+  .softskill-root .user-study-carousel [data-slot="carousel-item"][data-active="true"] .card {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .softskill-root button[data-slot="carousel-previous"] {
+    left: 2px;
+  }
+
+  .softskill-root button[data-slot="carousel-next"] {
+    right: 2px;
+  }
+}

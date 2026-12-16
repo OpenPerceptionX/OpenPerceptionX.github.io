@@ -71,3 +71,25 @@ its LambdaHumanoid mirror; no layout, content, font family, or palette changes.
   object sizes. Original upload ZIP remains outside Git. Unused old root favicons
   were separately archived; shared main-site OpenDriveLab logo was preserved.
 - No force-push or Git history rewrite was performed.
+
+## 2026-12-16: SoftSkill template copy
+
+- Added `/SoftSkill/` from BiTacMan, with independent page, charts, UI helpers,
+  layout, styles, and a copy of the local gripper designer HTML. Remote media
+  and resource destinations remain template references, explicitly labelled on
+  the landing and in the project README; research content still needs replacement.
+- Updated the landing title and project metadata. The shared header additionally
+  hides its directory sidebar on `/SoftSkill` and `/SoftSkill/` only; existing
+  BiTacMan and TAMEn conditions are preserved. No main navigation or publication
+  entries were added, and BiTacMan source/assets were not edited.
+- New CSS uses `.softskill-root` selectors and its own animation name. Shared
+  Tailwind definitions are referenced without re-emitting project-wide global
+  rules. PostCSS/Tailwind compilation passed; the compiled stylesheet contained
+  no top-level selectors outside the SoftSkill scope.
+- `tsc --noEmit --incremental false` and `git diff --check` passed. `npm run lint`
+  reached the repository's existing ESLint configuration prompt and did not run
+  lint analysis. No dependencies or lint configuration were changed.
+- No preview server or build was started; the user's `.next` output was left
+  alone. Desktop/tablet/mobile title wrapping, keyboard/focus, overflow, section
+  navigation, carousel/media/iframe states, and navigation back to existing pages
+  remain pending user browser checks. No commit, push, or deployment was made.
