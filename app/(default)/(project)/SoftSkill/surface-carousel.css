@@ -1,0 +1,578 @@
+/* Generalization trials. Reserve the same space for both cameras and future clips. */
+.softskill-root .ss-intro p strong {
+  color: var(--ss-blue);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.softskill-root .ss-carousel {
+  --case-blue: #4057bf;
+  --case-step: 33.333333%;
+  --case-button: clamp(2.8rem, 3.6vw, 3.25rem);
+}
+.softskill-root .ss-carousel-tools,
+.softskill-root .ss-camera,
+.softskill-root .ss-camera button,
+.softskill-root .ss-position {
+  display: flex;
+  align-items: center;
+}
+.softskill-root .ss-carousel-tools {
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--ss-rule);
+}
+.softskill-root .ss-camera {
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border-radius: 2rem;
+  background: #eff3f8;
+}
+.softskill-root .ss-camera button {
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.38rem 1rem;
+  color: var(--ss-muted);
+  font-size: 0.86rem;
+  font-weight: 550;
+  border-radius: inherit;
+}
+.softskill-root .ss-camera button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ss-blue);
+}
+.softskill-root .ss-camera button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 5px #1734571f;
+}
+.softskill-root .ss-position {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: var(--ss-caption);
+}
+.softskill-root .ss-position span:first-child {
+  margin-right: 0.8rem;
+  font-weight: 650;
+  color: var(--ss-ink);
+}
+.softskill-root .ss-position span:last-child {
+  margin-left: 0.8rem;
+}
+.softskill-root .ss-position button {
+  display: grid;
+  align-items: center;
+  padding-inline: 2px;
+  width: clamp(1.6rem, 2.5vw, 2.25rem);
+  height: 2.65rem;
+}
+.softskill-root .ss-position button::before {
+  content: "";
+  border-radius: 2px;
+  height: 3px;
+  background-color: #d1dbe6;
+}
+.softskill-root .ss-position button:hover::before {
+  background-color: #8295ce;
+}
+.softskill-root .ss-position button[aria-current]::before {
+  background-color: var(--case-blue);
+}
+
+/* The outer two previews are also direct controls. */
+.softskill-root .ss-stage {
+  position: relative;
+  width: min(98vw, 84rem);
+  margin-inline: 50% -50%;
+  transform: translateX(-50%);
+  padding-inline: var(--case-button);
+}
+.softskill-root .ss-window {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2.3rem 1.9rem;
+}
+.softskill-root .ss-track {
+  position: relative;
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+.softskill-root .ss-case {
+  flex: 0 0 var(--case-step);
+  min-width: 0;
+  text-align: center;
+  user-select: none;
+}
+/* Preserve DOM order for Embla's initial measurements. */
+.softskill-root .ss-window[data-ready="false"] .ss-track {
+  transform: translateX(calc((100% - var(--case-step)) / 2));
+}
+.softskill-root .ss-window[data-ready="false"] .ss-case:last-child {
+  transform: translateX(-600%);
+}
+.softskill-root .ss-case-body {
+  position: relative;
+  margin-inline: 1.75%;
+  transform: scale(0.865);
+}
+.softskill-root .ss-case-media {
+  position: relative;
+  border-radius: 0.86rem;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+  overflow: hidden;
+  background: #edf2f7;
+  opacity: 0.72;
+}
+.softskill-root .ss-case-media .ss-frames,
+.softskill-root .ss-case-media figure,
+.softskill-root .ss-case-media .ss-photo,
+.softskill-root .ss-case-media video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.softskill-root .ss-case-media figure {
+  margin: 0;
+}
+.softskill-root .ss-case-media .ss-photo img {
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+.softskill-root .ss-case-media video {
+  background: var(--ss-ink);
+  object-fit: contain;
+}
+.softskill-root .ss-clip-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.softskill-root .ss-clip-launch {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  padding: clamp(0.6rem, 1.2vw, 0.95rem);
+  background: linear-gradient(transparent 65%, #06101d59);
+}
+.softskill-root .ss-clip-launch span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  color: var(--ss-ink);
+  font-weight: 590;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  box-shadow: 0 1px 10px #03101a24;
+}
+.softskill-root .ss-clip-launch:is(:hover, :focus-visible) span {
+  background: var(--ss-blue);
+  color: white;
+}
+.softskill-root .ss-clip-launch:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+.softskill-root .ss-case-media .ss-frames figcaption {
+  display: none;
+}
+.softskill-root .ss-case-media[data-view="external"] figure:nth-child(2),
+.softskill-root .ss-case-media[data-view="palm"] figure:first-child {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.softskill-root .ss-case .ss-slides {
+  aspect-ratio: 4/3;
+}
+.softskill-root .ss-case .ss-viewer {
+  width: min(94vw, 64rem, 106dvh);
+}
+.softskill-root .ss-case .ss-photo:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+.softskill-root .ss-case-body > span {
+  display: block;
+  margin-top: 1.45rem;
+  font-size: 0.73rem;
+  font-weight: 660;
+  letter-spacing: 0.12em;
+  color: var(--ss-caption);
+  text-transform: uppercase;
+}
+.softskill-root .ss-case h3 {
+  margin-top: 0.28rem;
+  font-size: clamp(1.25rem, 1.83vw, 1.68rem);
+  color: var(--ss-muted);
+}
+.softskill-root .ss-pick {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  border-radius: 0.86rem;
+}
+.softskill-root .ss-case[data-active="true"] .ss-case-body {
+  transform: scale(1);
+}
+.softskill-root .ss-case[data-active="true"] .ss-case-media {
+  opacity: 1;
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 5px var(--case-blue),
+    0 12px 28px #23387924;
+}
+.softskill-root .ss-case[data-active="true"] .ss-case-body > span {
+  color: var(--case-blue);
+}
+.softskill-root .ss-case[data-active="true"] h3 {
+  color: var(--ss-ink);
+}
+.softskill-root .ss-stage > button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: var(--case-button);
+  height: var(--case-button);
+  top: calc(50% - 2.45rem);
+  transform: translateY(-50%);
+  color: var(--case-blue);
+  background: white;
+  border-radius: 50%;
+  border: 1px solid #c7d1eb;
+  box-shadow: 0 4px 12px #193c730f;
+  z-index: 1;
+}
+.softskill-root .ss-prev {
+  left: 0.35rem;
+}
+.softskill-root .ss-next {
+  right: 0.35rem;
+}
+.softskill-root .ss-stage > button:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--case-blue);
+  border-color: var(--case-blue);
+}
+.softskill-root .ss-surface-result {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: clamp(1.2rem, 4vw, 4rem);
+  align-items: center;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-muted);
+}
+.softskill-root .ss-score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.42rem;
+}
+.softskill-root .ss-score strong {
+  font-size: 1.38rem;
+  font-weight: 650;
+  color: var(--ss-ink);
+}
+.softskill-root .ss-score small {
+  font-size: 0.9rem;
+  font-weight: 490;
+}
+.softskill-root .ss-score > div {
+  grid-column: 1 / -1;
+  height: 0.48rem;
+  border-radius: 2px;
+  background: #e9eef4;
+  overflow: hidden;
+}
+.softskill-root .ss-score > div span {
+  display: block;
+  background: #788da2;
+  height: 100%;
+  transform-origin: left;
+}
+.softskill-root .ss-score:last-child strong {
+  color: var(--ss-blue);
+}
+.softskill-root .ss-score:last-child > div span {
+  background: var(--ss-blue);
+}
+.softskill-root .ss-corrections {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--ss-caption);
+}
+.softskill-root .ss-corrections strong {
+  color: var(--ss-ink);
+}
+.softskill-root .ss-comparison[open] {
+  padding-bottom: 0;
+}
+.softskill-root .ss-environments tfoot {
+  color: var(--ss-ink);
+  background: #f4f7fa;
+  font-weight: 610;
+}
+.softskill-root .ss-environments tfoot tr {
+  border-block: 1px solid #99aabc;
+}
+.softskill-root .ss-transfer {
+  border-top: 1px solid var(--ss-rule);
+  padding-top: clamp(2rem, 4vw, 3.2rem);
+  margin-top: 1.65rem;
+}
+.softskill-root .ss-transfer h3 {
+  margin-bottom: 1.15rem;
+}
+.softskill-root .ss-evidence > div:first-child > strong {
+  font-size: clamp(2.5rem, 4.3vw, 3.65rem);
+  font-weight: 590;
+  letter-spacing: -0.055em;
+  color: var(--ss-blue);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.softskill-root .ss-evidence h4 {
+  margin-top: 0.7rem;
+  font-size: 1.17rem;
+  font-weight: 610;
+  letter-spacing: -0.02em;
+}
+.softskill-root .ss-evidence .ss-frames-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.softskill-root .ss-evidence .ss-frames-3 {
+  grid-template-columns: 1fr;
+}
+.softskill-root .ss-evidence .ss-frames-3 figure {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  align-items: center;
+  gap: 1.3rem;
+}
+.softskill-root .ss-evidence .ss-frames-3 figcaption {
+  margin: 0;
+}
+.softskill-root .ss-video-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem clamp(1.5rem, 3vw, 2.8rem);
+}
+.softskill-root .ss-leaf-study {
+  grid-template-columns: minmax(0, 2.04fr) minmax(0, 1fr);
+}
+.softskill-root .ss-video-study > div:first-child {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.softskill-root .ss-video-study > div:first-child > div {
+  border-left: 1px solid var(--ss-rule);
+  padding-left: clamp(1.5rem, 3vw, 2.5rem);
+}
+.softskill-root .ss-video-study h4 {
+  margin: 0;
+}
+.softskill-root .ss-video-study p {
+  margin-top: 0.28rem;
+  max-width: 50rem;
+}
+.softskill-root .ss-leaf-study .ss-demo {
+  aspect-ratio: 32 / 15;
+}
+.softskill-root .ss-video-study .ss-frames figcaption {
+  font-size: clamp(0.75rem, 1.1vw, 0.85rem);
+  margin-top: 0.35rem;
+}
+@media (max-width: 760px) {
+  .softskill-root .ss-video-study {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .softskill-root .ss-video-study > div:first-child {
+    display: block;
+  }
+  .softskill-root .ss-video-study > div:first-child > div {
+    border: 0;
+    padding: 0;
+    margin-top: 0.5rem;
+  }
+  .softskill-root .ss-video-study .ss-bookmarks {
+    width: min(92%, 22rem);
+    margin: 0 auto;
+  }
+  .softskill-root .ss-video-study .ss-frames {
+    width: min(100%, 28rem);
+    margin: 0 auto;
+  }
+}
+@media (max-width: 900px) {
+  .softskill-root .ss-carousel {
+    --case-step: 44%;
+  }
+  .softskill-root .ss-case[data-active="false"] :is(span, h3) {
+    visibility: hidden;
+  }
+  .softskill-root .ss-stage {
+    padding-inline: 1rem;
+  }
+  .softskill-root .ss-surface-result {
+    font-size: 0.83rem;
+  }
+}
+@media (max-width: 767px) {
+  .softskill-root .ss-carousel {
+    --case-step: 74%;
+  }
+  .softskill-root .ss-stage {
+    padding-inline: 0;
+    width: 100vw;
+  }
+  .softskill-root .ss-window {
+    padding-block: 1.75rem 1.4rem;
+  }
+  .softskill-root .ss-prev {
+    left: max(0.5rem, 3.2vw);
+  }
+  .softskill-root .ss-next {
+    right: max(0.5rem, 3.2vw);
+  }
+  .softskill-root .ss-case-body > span {
+    margin-top: 1.05rem;
+    font-size: 0.65rem;
+  }
+  .softskill-root .ss-case[data-active="false"] .ss-case-media {
+    opacity: 0.44;
+  }
+  .softskill-root .ss-stage > button {
+    top: calc(50% - 1.9rem);
+  }
+  .softskill-root .ss-carousel-tools {
+    padding-top: 1rem;
+  }
+  .softskill-root .ss-position span {
+    display: none;
+  }
+  .softskill-root .ss-position button {
+    width: 1.45rem;
+  }
+  .softskill-root .ss-camera button {
+    font-size: 0.78rem;
+    padding-inline: 0.75rem;
+  }
+  .softskill-root .ss-corrections {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: center;
+  }
+  .softskill-root .ss-surface-result {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .softskill-root .ss-score {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .softskill-root .ss-score > div {
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+  .softskill-root .ss-corrections svg {
+    display: none;
+  }
+  .softskill-root .ss-transfer [data-slot="tabs-list"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .softskill-root .ss-transfer [data-slot="tabs-trigger"] {
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+  }
+  .softskill-root .ss-comparison {
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 510px) {
+  .softskill-root .ss-carousel {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ss-rule);
+    padding-top: 1rem;
+  }
+  .softskill-root .ss-carousel-tools {
+    display: contents;
+  }
+  .softskill-root .ss-camera {
+    align-self: center;
+  }
+  .softskill-root .ss-position {
+    order: 1;
+    align-self: center;
+    margin-top: -0.9rem;
+  }
+  .softskill-root .ss-position button {
+    width: 1.7rem;
+  }
+  .softskill-root .ss-surface-result {
+    order: 2;
+    margin-top: 0.35rem;
+  }
+  .softskill-root .ss-camera button {
+    min-height: 2.5rem;
+  }
+  .softskill-root .ss-transfer [data-slot="tabs-list"] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .softskill-root .ss-case[data-active="false"] .ss-case-body:hover {
+    transform: scale(0.91);
+  }
+  .softskill-root .ss-case[data-active="false"] .ss-case-body:hover .ss-case-media {
+    opacity: 0.87;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-clip-launch span {
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+  .softskill-root .ss-case-body,
+  .softskill-root .ss-case-media {
+    transition:
+      transform 520ms var(--ss-ease),
+      opacity 360ms ease,
+      box-shadow 390ms ease;
+  }
+  .softskill-root .ss-case-media figure {
+    transition:
+      opacity 300ms ease,
+      visibility 0s;
+  }
+  .softskill-root .ss-case-media[data-view="external"] figure:nth-child(2),
+  .softskill-root .ss-case-media[data-view="palm"] figure:first-child {
+    transition:
+      opacity 280ms ease,
+      visibility 0s 280ms;
+  }
+  .softskill-root .ss-position button::before {
+    transition: background-color 210ms;
+  }
+  .softskill-root .ss-stage > button:active {
+    transform: translateY(-50%) scale(0.92);
+  }
+  .softskill-root .ss-score > div span {
+    transition: transform 440ms var(--ss-ease);
+  }
+}

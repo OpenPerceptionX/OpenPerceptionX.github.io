@@ -1,0 +1,156 @@
+/* Keep every label and connector visible until the reader hovers over the slide. */
+@media (min-width: 901px) {
+  .softskill-root .ss-columns.ss-method {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 5%;
+  }
+}
+.softskill-root .ss-overview-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 0.65rem;
+  cursor: zoom-in;
+}
+.softskill-root .ss-overview-open > svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(25%, -25%);
+  padding: 0.48rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: #fff;
+  color: var(--ss-blue);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #1b365f1f;
+}
+.softskill-root .ss-overview-open:hover > svg {
+  background: var(--ss-blue);
+  color: white;
+}
+.softskill-root .ss-overview-figure {
+  display: block;
+  position: relative;
+  border-radius: inherit;
+}
+.softskill-root .ss-overview-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.softskill-root .ss-overview-figure svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.softskill-root .ss-viewer.ss-method-viewer {
+  width: min(95vw, max(23rem, 75dvh));
+}
+.softskill-root .ss-map-scroll {
+  max-height: calc(94dvh - 5.8rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.softskill-root .ss-map-scroll[data-zoom="true"] .ss-overview-figure {
+  width: max(58rem, 165%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-overview-figure svg {
+    fill: none;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .softskill-root
+    :is(.ss-overview-open:focus-visible, .ss-map-scroll[data-play="true"])
+    .ss-overview-figure
+    svg {
+    visibility: visible;
+    --ss-reveal: ss-appear;
+    --ss-focus: ss-highlight;
+    --ss-draw: ss-draw;
+    animation: ss-trace-start 0.2s both;
+  }
+  @media (hover: hover) {
+    .softskill-root :is(.ss-overview-open:hover, .ss-map-scroll:hover) .ss-overview-figure svg {
+      visibility: visible;
+      --ss-reveal: ss-appear;
+      --ss-focus: ss-highlight;
+      --ss-draw: ss-draw;
+      animation: ss-trace-start 0.2s both;
+    }
+  }
+  .softskill-root .ss-overview-figure rect,
+  .softskill-root .ss-overview-figure path {
+    animation-duration: 0.52s;
+    animation-delay: inherit;
+    animation-fill-mode: both;
+  }
+
+  .softskill-root .ss-overview-figure .ss-veil {
+    fill: #f6f6fa;
+    animation-name: var(--ss-reveal, none);
+  }
+  .softskill-root .ss-overview-figure .ss-emphasis {
+    stroke: #3067aa;
+    animation-name: var(--ss-focus, none);
+    animation-duration: 0.76s;
+  }
+  .softskill-root .ss-overview-figure path {
+    stroke: #107cd6;
+    stroke-dasharray: 1;
+    stroke-width: 6;
+    animation-name: var(--ss-draw, none);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .softskill-root .ss-viewer .ss-trace {
+    display: none;
+  }
+}
+@keyframes ss-trace-start {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ss-appear {
+  from {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ss-highlight {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+}
+@keyframes ss-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}

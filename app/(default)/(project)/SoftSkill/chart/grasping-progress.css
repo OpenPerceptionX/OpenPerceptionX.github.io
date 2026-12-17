@@ -1,0 +1,160 @@
+.softskill-root .ss-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.26fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 1.65rem clamp(2.5rem, 6vw, 6rem);
+  margin-top: 2.75rem;
+  border-top: 1px solid var(--ss-rule);
+  padding-top: 2.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.softskill-root .ss-progress-intro {
+  align-self: end;
+}
+.softskill-root .ss-progress figcaption {
+  align-self: start;
+  border-left: 2px solid var(--ss-blue);
+  margin: 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.94rem;
+}
+.softskill-root .ss-progress figcaption strong {
+  font-weight: 600;
+  font-size: 1.04rem;
+  color: var(--ss-blue);
+}
+.softskill-root .ss-progress-graph {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 34rem);
+  height: auto;
+  text-anchor: middle;
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  background: #f6f8fb;
+  border-radius: 1rem;
+  user-select: none;
+}
+.softskill-root .ss-phase-header {
+  font-size: 14.5px;
+}
+.softskill-root .ss-progress-graph [role="button"] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.softskill-root .ss-progress-graph [role="button"]:focus-visible {
+  outline: none;
+}
+.softskill-root .ss-progress-region:focus-visible .ss-phase-header path {
+  stroke: var(--ss-ink);
+  stroke-width: 2px;
+}
+.softskill-root .ss-progress-graph [data-muted="true"] {
+  opacity: 0.66;
+}
+.softskill-root .ss-progress-region[data-lit="true"] .ss-phase-header path {
+  fill: var(--phase);
+}
+.softskill-root .ss-progress-region[data-lit="true"] .ss-phase-header text {
+  fill: white;
+}
+.softskill-root .ss-progress-region[data-lit="true"] .ss-phase-line {
+  stroke: var(--phase);
+  stroke-width: 4.6;
+}
+.softskill-root .ss-progress-region[data-lit="true"] .ss-phase-fill {
+  fill: color-mix(in srgb, var(--phase) 22%, white);
+  filter: drop-shadow(0px 4px 4px #27496a24);
+}
+.softskill-root .ss-progress-graph [data-lit="true"] .ss-phase-header,
+.softskill-root .ss-progress-graph :is(.ss-progress-hand, .ss-progress-scene)[data-lit="true"] {
+  filter: drop-shadow(0 5px 4px #172e4f30);
+}
+.softskill-root .ss-point-halo {
+  opacity: 0;
+}
+.softskill-root .ss-progress-point[data-current="true"] .ss-point-halo {
+  opacity: 0.16;
+}
+.softskill-root .ss-progress-point:focus-visible .ss-point-halo {
+  stroke: var(--ss-ink);
+  stroke-width: 2px;
+  fill: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root
+    .ss-progress-graph
+    :is(.ss-phase-header, .ss-progress-scene, .ss-progress-hand, .ss-progress-demos, .ss-point-halo) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform 350ms var(--ss-ease),
+      opacity 210ms,
+      filter 280ms;
+  }
+  .softskill-root .ss-progress-graph :is(.ss-progress-point, .ss-progress-region) {
+    transition:
+      opacity 230ms,
+      fill 200ms;
+  }
+  .softskill-root
+    .ss-progress-graph
+    :is(.ss-phase-header path, .ss-phase-header text, .ss-phase-line, .ss-phase-fill) {
+    transition:
+      fill 220ms,
+      stroke 220ms,
+      stroke-width 220ms,
+      filter 280ms;
+  }
+  .softskill-root .ss-progress :is(figcaption, figcaption strong) {
+    transition:
+      color 220ms,
+      border-color 220ms;
+  }
+  .softskill-root .ss-progress-region[data-lit="true"] .ss-phase-header {
+    transform: translateY(-4px) scale(1.025);
+  }
+  .softskill-root .ss-progress-hand[data-lit="true"] {
+    transform: translateY(-4px) scale(1.065);
+  }
+  .softskill-root .ss-progress-scene[data-lit="true"] {
+    transform: translate(-2px, -4px) scale(1.023);
+  }
+  .softskill-root .ss-progress-graph[data-active="2"] .ss-progress-scene {
+    transform: translate(3px, -4px) scale(1.023);
+  }
+  .softskill-root .ss-progress-demos[data-lit="true"] {
+    transform: translateY(-3px) scale(1.03);
+  }
+  .softskill-root
+    .ss-progress-graph:not([data-active="-1"])
+    .ss-progress-point[data-current="true"]:not(:focus-visible)
+    .ss-point-halo {
+    transform: scale(1.18);
+    opacity: 0.22;
+  }
+}
+@media (max-width: 900px) {
+  .softskill-root .ss-progress {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 1.4rem;
+    padding-top: 2rem;
+    margin-top: 2rem;
+  }
+  .softskill-root .ss-progress-graph {
+    grid-area: auto;
+  }
+  .softskill-root .ss-progress figcaption {
+    font-size: 0.9rem;
+  }
+  .softskill-root .ss-progress figcaption strong {
+    font-size: 0.94rem;
+  }
+}

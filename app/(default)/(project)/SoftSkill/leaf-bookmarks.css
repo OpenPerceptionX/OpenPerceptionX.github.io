@@ -1,0 +1,67 @@
+.softskill-root .ss-bookmark-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  isolation: isolate;
+  background: white;
+}
+.softskill-root .ss-bookmark {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.softskill-root .ss-bookmark-grid button {
+  cursor: zoom-in;
+  border-radius: 0.5rem;
+  mix-blend-mode: multiply;
+  outline-offset: -2px;
+}
+.softskill-root .ss-bookmark-grid button:focus-visible .ss-bookmark {
+  transform: scale(1.12);
+}
+.softskill-root .ss-bookmark-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.5rem auto 0;
+  min-height: 2.75rem;
+  color: var(--ss-blue);
+  font-weight: 530;
+  font-size: 0.9rem;
+}
+.softskill-root .ss-bookmark-all:hover {
+  color: var(--ss-accent);
+}
+.softskill-root .ss-viewer.ss-bookmark-viewer {
+  width: min(94vw, 26rem);
+}
+.softskill-root .ss-bookmark-viewer > div {
+  padding-top: 3.6rem;
+}
+.softskill-root .ss-bookmark-viewer .ss-bookmark {
+  width: min(78%, 14rem, 55dvh);
+  margin-inline: auto;
+}
+.softskill-root .ss-viewer.ss-bookmark-viewer[data-all="true"] {
+  width: min(96vw, 64rem, max(20rem, 115dvh - 10rem));
+}
+.softskill-root .ss-bookmark-viewer[data-all="true"] .ss-bookmark {
+  width: 98%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .softskill-root .ss-bookmark-grid button:hover .ss-bookmark {
+    transform: translateY(-3%) scale(1.16);
+  }
+  .softskill-root .ss-bookmark-grid:has(button:hover) button:not(:hover, :focus-visible) {
+    opacity: 0.62;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-bookmark-grid button {
+    transition: opacity 220ms ease;
+  }
+  .softskill-root .ss-bookmark-grid .ss-bookmark {
+    transition: transform 280ms var(--ss-ease);
+  }
+}

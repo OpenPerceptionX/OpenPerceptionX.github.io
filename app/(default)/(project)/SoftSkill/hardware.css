@@ -1,0 +1,275 @@
+.softskill-root .ss-hardware {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.9fr) minmax(17rem, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.softskill-root .ss-lab {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(#cad9e882 0.85px, transparent 1px) center/18px 18px,
+    #f5f8fc;
+  border: 1px solid #dee7f0;
+  border-radius: 1rem;
+  padding: clamp(0.9rem, 1.45vw, 1.35rem);
+}
+.softskill-root .ss-hardware .ss-diagram {
+  width: 100%;
+  min-height: 19rem;
+  cursor: zoom-in;
+}
+.softskill-root .ss-hardware figcaption {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+/* The source stays registered to its transparent hit paths. Only the detail
+   above it moves, and the original artwork is reused for every view. */
+.softskill-root .ss-anatomy .ss-diagram {
+  padding: 0 0.3rem;
+  isolation: isolate;
+}
+.softskill-root .ss-anatomy .ss-diagram .ss-finger-plate {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  touch-action: manipulation;
+}
+.softskill-root .ss-anatomy .ss-diagram > svg:last-child {
+  z-index: 1;
+}
+.softskill-root .ss-finger-plate[data-inspecting="true"] .ss-finger-original {
+  opacity: 0.24;
+  filter: blur(2.6px);
+}
+.softskill-root .ss-finger-lift {
+  opacity: 0;
+}
+.softskill-root .ss-finger-lift rect {
+  fill: white;
+  stroke: #a9c2de;
+  stroke-width: 1.6;
+  filter: drop-shadow(0px 9px 10px #0f375122);
+}
+.softskill-root .ss-finger-lift[data-current="true"] {
+  opacity: 1;
+}
+.softskill-root .ss-anatomy figcaption {
+  display: grid;
+  align-items: center;
+}
+.softskill-root .ss-anatomy figcaption span {
+  grid-area: 1/1;
+}
+.softskill-root .ss-anatomy figcaption span[aria-hidden="true"] {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+.softskill-root .ss-anatomy figcaption strong {
+  display: block;
+  color: var(--ss-blue);
+  font-size: 1.22rem;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin-bottom: 0.48rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-finger-original {
+    transition:
+      opacity 220ms,
+      filter 210ms;
+  }
+  .softskill-root .ss-finger-lift {
+    transition:
+      transform 340ms var(--ss-ease),
+      opacity 145ms;
+  }
+  .softskill-root .ss-finger-lift[data-current="true"] {
+    transition:
+      transform 390ms var(--ss-ease),
+      opacity 185ms ease-out;
+  }
+  .softskill-root .ss-anatomy figcaption span {
+    transition:
+      opacity 180ms,
+      transform 290ms var(--ss-ease),
+      visibility 0s;
+  }
+  .softskill-root .ss-anatomy figcaption span[aria-hidden="true"] {
+    transform: translateY(4px);
+    transition:
+      opacity 90ms,
+      visibility 0s 90ms;
+  }
+}
+.softskill-root .ss-lab-switch {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  padding: 3px;
+  background: #e2eaf3;
+  border-radius: 2rem;
+}
+.softskill-root .ss-lab-switch button {
+  border-radius: inherit;
+  color: var(--ss-muted);
+  padding: 0.35rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 560;
+  min-height: 2.18rem;
+}
+.softskill-root .ss-lab-switch button[aria-pressed="true"] {
+  color: var(--ss-blue);
+  background: white;
+  box-shadow: 0 2px 7px #142f5414;
+}
+.softskill-root .ss-circuit {
+  display: block;
+  width: 100%;
+  font-size: 19px;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+.softskill-root .ss-lab-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 2.25rem;
+  font-size: 0.79rem;
+  color: var(--ss-caption);
+}
+.softskill-root .ss-lab-info p {
+  line-height: 1.62;
+}
+.softskill-root .ss-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  color: var(--ss-blue);
+  font-size: 0.92rem;
+  font-weight: 560;
+  margin-top: 1rem;
+}
+.softskill-root .ss-reference:hover {
+  color: var(--ss-accent);
+}
+.softskill-root .ss-camera-views {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding-block: clamp(2.3rem, 4.8vw, 4rem);
+}
+.softskill-root .ss-camera-views button {
+  min-width: 0;
+  flex: 1;
+  font-size: clamp(0.8rem, 1.28vw, 1rem);
+  font-weight: 570;
+  color: var(--ss-muted);
+}
+.softskill-root .ss-camera-views svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 3px solid white;
+  background: white;
+  border-radius: 0.6rem;
+  box-shadow: 0 3px 16px #18324b1c;
+}
+.softskill-root .ss-camera-views button[aria-pressed="true"] {
+  flex: 1.55;
+  color: var(--ss-blue);
+}
+.softskill-root .ss-camera-views button:is(:hover, [aria-pressed="true"]) svg {
+  outline: 2px solid var(--ss-blue);
+}
+.softskill-root .ss-viewer.ss-blueprint {
+  width: min(95vw, 92rem);
+}
+.softskill-root .ss-reference-image {
+  overflow: auto;
+  max-height: calc(90dvh - 5.5rem);
+  padding: 0.5rem clamp(0.75rem, 2vw, 2rem) 1.5rem;
+}
+.softskill-root .ss-reference-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.softskill-root .ss-reference-image[data-zoom="true"] img {
+  width: max(150%, 58rem);
+  max-width: none;
+}
+/* Exclude only the panel letter in the empty upper-left margin, including when zoomed. */
+.softskill-root [data-figure="structure"] img {
+  clip-path: polygon(0 13%, 3.1% 13%, 3.1% 0, 100% 0, 100% 100%, 0 100%);
+}
+.softskill-root [data-figure="pneumatics"] img {
+  clip-path: polygon(0 10%, 6% 10%, 6% 0, 100% 0, 100% 100%, 0 100%);
+}
+.softskill-root [data-figure="platform"] img {
+  clip-path: inset(0 0 0 5.5%);
+}
+@media (min-width: 901px) {
+  .softskill-root .ss-lab-foot {
+    font-size: clamp(0.73rem, 1vw, 0.85rem);
+  }
+}
+@media (max-width: 900px) {
+  .softskill-root .ss-hardware {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .softskill-root .ss-hardware .ss-diagram {
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  .softskill-root .ss-lab {
+    padding: 0.75rem;
+  }
+  .softskill-root .ss-circuit {
+    font-size: 23px;
+  }
+  .softskill-root .ss-lab-switch button {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.68rem;
+  }
+  .softskill-root .ss-lab-foot {
+    font-size: 0.74rem;
+    column-gap: 0.25rem;
+  }
+  .softskill-root .ss-camera-views {
+    gap: 0.65rem;
+    padding: 1.6rem 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-air {
+    transition: opacity 0.3s;
+  }
+  .softskill-root [role="tabpanel"][data-state="active"] .ss-flow {
+    animation: ss-airflow 1.15s linear 4;
+  }
+  .softskill-root .ss-camera-views button {
+    transition:
+      flex 420ms var(--ss-ease),
+      color 240ms;
+  }
+}
+@keyframes ss-airflow {
+  to {
+    stroke-dashoffset: -66;
+  }
+}

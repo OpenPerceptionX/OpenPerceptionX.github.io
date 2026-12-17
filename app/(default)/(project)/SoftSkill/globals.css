@@ -1,304 +1,1101 @@
-/* Reuse shared Tailwind definitions without emitting global project rules. */
-@reference "../../../globals.css";
+/* Project styles stay local to /SoftSkill. The site supplies Inter and the lab marks. */
 .softskill-root {
-  --o-blue: #00a0e8;
-  --o-light-blue: #53c2f0;
-  --o-dark-blue: #0c318f;
-  --mgray: #76777B;
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: #0d0d0d;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --ss-ink: #101c2b;
+  --ss-muted: #425367;
+  --ss-caption: #506074;
+  --ss-rule: #d6dfe8;
+  --ss-blue: #194e89;
+  --ss-accent: #b74a16;
+  --ss-width: min(70rem, 89%);
+  --ss-masthead: 5.25rem;
+  --ss-ease: cubic-bezier(0.22, 0.8, 0.25, 1);
+  min-width: 0;
+  color: var(--ss-ink);
+  background-color: #fff;
 }
 
-.softskill-root {
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+.softskill-root .ss-page {
+  overflow: clip;
+  padding-top: var(--ss-masthead);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.softskill-root :is(section, video, header)[id] {
+  scroll-margin-top: calc(var(--ss-masthead) + 1rem);
+}
+.softskill-root :focus-visible {
+  outline: 2px solid var(--ss-blue);
+  outline-offset: 4px;
+}
+.softskill-root :is(button, summary) {
+  cursor: pointer;
 }
 
-.dark.softskill-root, .softskill-root.dark {
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* The shared header keeps its left logo and navigation toggle at z-index 20. */
+.softskill-root .ss-page::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 19;
+  height: var(--ss-masthead);
+  border-bottom: 1px solid var(--ss-rule);
+  background: #fff;
+  pointer-events: none;
 }
-
-@layer base {
-  .softskill-root a,
-  .softskill-root span,
-  .softskill-root Button,
-  .softskill-root Link {
-    @apply transition delay-100 duration-200;
-  }
-}
-.softskill-root .animated-underline {
-  border-bottom: 1px solid transparent;
-  @apply transition delay-100 duration-200;
-}
-.softskill-root .animated-underline:hover {
-  @apply border-b-inherit;
-}
-.softskill-root .loading {
-  @apply bg-gradient-to-br from-[#FF668C] via-[#FF668C] to-[#FF668C];
-}
-.softskill-root .color-text-1 {
-  max-width: 100%;
-  width: fit-content;
-  background-image: linear-gradient(
-    120deg,
-    #eaf4ff 0%,
-    #8fd3ff 28%,
-    #ffffff 50%,
-    #7ec8ff 72%,
-    #d9eeff 100%
-  );
-  background-size: 220% 220%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: softskill-title-flow 6s ease-in-out infinite;
-}
-
-@keyframes softskill-title-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.softskill-root .fade-in {
-  transition: opacity 1.5s ease;
-}
-
-.softskill-root .fade-out {
-  opacity: 0;
-  transition: opacity 1.5s ease;
-}
-
-.softskill-root .flex-dings {
+.softskill-root .ss-navigation {
+  position: fixed;
+  top: 0;
+  right: max(3.4vw, calc((100% - 79rem) / 2));
+  height: var(--ss-masthead);
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-evenly;
-  margin-bottom: 20px;
+  align-items: stretch;
+  gap: clamp(0.85rem, 2.55vw, 2.6rem);
+  z-index: 21;
+  font-weight: 530;
+  font-size: clamp(0.72rem, 1.25vw, 0.9rem);
+  color: #344355;
 }
-
-.softskill-root svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-/* Avoid global video scale — it shrinks visuals without fixing layout box and breaks mobile alignment. */
-.softskill-root video {
-  max-width: 100%;
-}
-
-.softskill-root button[data-slot="carousel-previous"] {
-  left: -16px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
-}
-
-.softskill-root button[data-slot="carousel-next"] {
-  right: -16px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
-}
-
-.softskill-root .video-inner {
+.softskill-root .ss-navigation a {
   position: relative;
-  video {
-    width: 60%;
-    margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 2px 0 0;
+  border-bottom: 2px solid transparent;
+}
+.softskill-root .ss-navigation a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--ss-blue);
+}
+.softskill-root .ss-navigation a:focus-visible {
+  outline-offset: -3px;
+}
+
+.softskill-root :is(.ss-metrics, .ss-body) {
+  width: var(--ss-width);
+  margin-inline: auto;
+}
+
+.softskill-root .ss-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid #aab9c8;
+  padding-block: clamp(1.8rem, 3.6vh, 2.7rem);
+}
+.softskill-root .ss-metrics a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-right: clamp(0.8rem, 2.6vw, 2.7rem);
+  color: var(--ss-muted);
+  font-size: clamp(0.85rem, 1.1vw, 0.995rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.softskill-root .ss-metrics a + a {
+  border-left: 1px solid var(--ss-rule);
+  padding-left: clamp(1.6rem, 3.6vw, 3.5rem);
+}
+.softskill-root .ss-metrics a:last-child {
+  padding-right: 0;
+}
+.softskill-root .ss-metrics strong {
+  color: var(--ss-blue);
+  font-weight: 590;
+  font-size: clamp(2.2rem, 3.8vw, 3.35rem);
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+}
+.softskill-root .ss-metrics strong span {
+  font-weight: 330;
+  margin-inline: 0.065em;
+}
+.softskill-root .ss-metrics a:is(:hover, :focus-visible) strong {
+  color: var(--ss-accent);
+}
+
+/* Article sections and figure captions */
+.softskill-root .ss-body {
+  counter-reset: part;
+}
+.softskill-root .ss-body > section {
+  padding-block: clamp(3.6rem, 6.4vw, 5.9rem);
+  border-bottom: 1px solid #adbdca;
+  counter-increment: part;
+}
+.softskill-root .ss-intro {
+  margin-bottom: clamp(1.8rem, 3.3vw, 3.1rem);
+}
+.softskill-root .ss-intro-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 6%;
+}
+.softskill-root h2 {
+  font-weight: 635;
+  font-size: clamp(2rem, 3.05vw, 2.72rem);
+  letter-spacing: -0.044em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.softskill-root h2::before {
+  content: counter(part, decimal-leading-zero);
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.88rem;
+  color: var(--ss-accent);
+  font-variant-numeric: tabular-nums;
+}
+.softskill-root h2 a:hover {
+  color: var(--ss-blue);
+}
+.softskill-root h3 {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  letter-spacing: -0.032em;
+  font-weight: 625;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.softskill-root p {
+  color: var(--ss-muted);
+  line-height: 1.72;
+  margin-top: 0.85rem;
+  text-wrap: pretty;
+}
+.softskill-root .ss-intro p {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  margin: 0;
+  line-height: 1.68;
+}
+.softskill-root .ss-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.9rem, 5vw, 5.5rem);
+  align-items: center;
+}
+.softskill-root #overview-video {
+  border-radius: 0.34rem;
+}
+
+/* Plain section tabs, with the original horizontal button group for the three main experiments. */
+.softskill-root [data-slot="tabs"] {
+  gap: 1.75rem;
+}
+.softskill-root [data-slot="tabs-list"] {
+  display: flex;
+  gap: clamp(0.95rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--ss-rule);
+}
+.softskill-root [data-slot="tabs-trigger"] {
+  position: relative;
+  display: block;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  padding: 0.68rem 0;
+  margin-bottom: -1px;
+  font-weight: 570;
+  line-height: 1.4;
+  color: var(--ss-muted);
+  font-size: clamp(0.87rem, 1.4vw, 1rem);
+  text-wrap: balance;
+}
+.softskill-root [data-slot="tabs-trigger"]:hover {
+  color: var(--ss-ink);
+}
+.softskill-root [data-slot="tabs-trigger"][data-state="active"] {
+  color: var(--ss-blue);
+}
+.softskill-root
+  :is(.ss-navigation a, [data-slot="tabs-list"]:not(.ss-task-switch) [role="tab"])::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--ss-blue);
+  transform: scaleX(0);
+}
+.softskill-root
+  :is(.ss-navigation a, [data-slot="tabs-list"]:not(.ss-task-switch) [role="tab"]):is(
+    :hover,
+    :focus-visible,
+    [aria-current],
+    [aria-selected="true"]
+  )::after {
+  transform: scaleX(1);
+}
+.softskill-root .ss-viewport {
+  overflow: clip;
+  overflow-clip-margin: 0.55rem;
+}
+.softskill-root .ss-stack {
+  position: relative;
+}
+.softskill-root .ss-stack > [role="tabpanel"] {
+  display: flow-root;
+}
+.softskill-root .ss-stack > [aria-hidden="true"] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.softskill-root .ss-task-switch[data-slot="tabs-list"] {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.44rem, 2vw, 1.5rem);
+  border: 0;
+  margin: 0 0 0.45rem;
+}
+.softskill-root .ss-task-switch [data-slot="tabs-trigger"] {
+  flex: 0 1 12.8rem;
+  min-width: 0;
+  min-height: 3.2rem;
+  border: 1px solid #c8d3e1;
+  margin: 0;
+  padding: 0.79rem 1rem;
+  border-radius: 0.75rem;
+  background: white;
+  color: #273b56;
+  font-size: 1rem;
+  font-weight: 660;
+  box-shadow: 0 2px 4px #1238670a;
+}
+.softskill-root .ss-task-switch [data-slot="tabs-trigger"]:hover {
+  border-color: #7284c6;
+  background: #f3f6ff;
+}
+.softskill-root .ss-task-switch [data-slot="tabs-trigger"][data-state="active"] {
+  border-color: #465cc5;
+  background: #465cc5;
+  color: #fff;
+  box-shadow: 0 3px 8px #203c941f;
+}
+.softskill-root .ss-task-summary {
+  margin-top: 2.5rem;
+}
+.softskill-root .ss-results h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--ss-ink);
+  font-weight: 630;
+  letter-spacing: -0.015em;
+}
+.softskill-root .ss-results h4 span {
+  color: var(--ss-caption);
+  font-size: 0.8rem;
+  font-weight: 450;
+}
+.softskill-root .ss-success {
+  margin-top: 1rem;
+}
+.softskill-root .ss-frames {
+  display: grid;
+  gap: 0.7rem;
+}
+.softskill-root .ss-frames-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.softskill-root :is(.ss-frames-3, .ss-grasps) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.softskill-root .ss-frames-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.softskill-root .ss-frames img {
+  width: 100%;
+  height: auto;
+}
+.softskill-root figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ss-muted);
+}
+.softskill-root .ss-frames figcaption span {
+  font-size: 0.85em;
+  font-weight: 730;
+  color: var(--ss-ink);
+  margin-right: 0.28rem;
+}
+.softskill-root .ss-success {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.softskill-root .ss-success span + span {
+  margin-left: auto;
+  font-size: 0.87rem;
+  color: var(--ss-muted);
+}
+.softskill-root .ss-success strong {
+  color: var(--ss-ink);
+  margin-left: 0.8rem;
+  font-size: 1.24rem;
+  font-weight: 600;
+}
+.softskill-root .ss-success > div {
+  width: 100%;
+  background: #eaf0f5;
+  border-radius: 0.1rem;
+  overflow: hidden;
+}
+.softskill-root .ss-success > div > div {
+  height: 0.62rem;
+  background: #75879b;
+}
+.softskill-root .ss-success[data-highlight] > div > div {
+  background: var(--ss-blue);
+}
+.softskill-root .ss-success[data-highlight] strong {
+  color: var(--ss-blue);
+}
+
+.softskill-root .ss-diagram {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.35rem;
+  border: 1px solid var(--ss-rule);
+  padding: 1rem;
+  background: white;
+  cursor: zoom-in;
+}
+.softskill-root .ss-diagram img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.softskill-root .ss-diagram svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 5px;
+  color: var(--ss-blue);
+  background: #eef3f9;
+  border-radius: 0 0.32rem 0 0.32rem;
+}
+.softskill-root .ss-diagram:hover svg {
+  color: white;
+  background: var(--ss-blue);
+}
+.softskill-root .ss-tests {
+  align-items: start;
+  margin-top: 4rem;
+}
+.softskill-root .ss-tests p {
+  margin-bottom: 1.8rem;
+}
+.softskill-root .ss-tests .ss-diagram img {
+  height: 23rem;
+}
+.softskill-root .ss-details {
+  margin-top: 2.1rem;
+  border-top: 1px solid var(--ss-rule);
+}
+.softskill-root .ss-details summary {
+  color: var(--ss-blue);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.1rem 0;
+  font-weight: 530;
+}
+.softskill-root .ss-details summary::-webkit-details-marker {
+  display: none;
+}
+.softskill-root .ss-details summary::before {
+  content: "";
+  width: 0.51rem;
+  height: 0.51rem;
+  border-right: 1.7px solid;
+  border-bottom: 1.7px solid;
+  margin-inline: 0.15rem;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+.softskill-root .ss-details[open] summary::before {
+  transform: rotate(45deg);
+}
+.softskill-root .ss-details[open] {
+  padding-bottom: 2rem;
+}
+
+.softskill-root .ss-grasps {
+  display: grid;
+  gap: 0.7rem;
+  text-align: center;
+}
+.softskill-root .ss-grasps figure {
+  overflow: hidden;
+  border: 1px solid var(--ss-rule);
+  border-radius: 0.36rem;
+}
+.softskill-root .ss-grasps img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.36;
+  object-fit: cover;
+}
+.softskill-root .ss-grasps figcaption {
+  padding-block: 0.8rem;
+  font-weight: 550;
+  color: var(--ss-ink);
+}
+.softskill-root .ss-demonstrations {
+  margin-top: 4rem;
+}
+.softskill-root .ss-demonstrations img {
+  width: 100%;
+  border-radius: 0.38rem;
+}
+.softskill-root .ss-table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+.softskill-root .ss-table caption {
+  font-size: 0.93rem;
+  font-weight: 590;
+  color: var(--ss-ink);
+  text-align: left;
+  margin-bottom: 0.75rem;
+}
+.softskill-root .ss-table tr {
+  border-bottom: 1px solid var(--ss-rule);
+}
+.softskill-root .ss-table :is(th, td) {
+  padding: 0.9rem 0.95rem;
+  text-align: right;
+}
+.softskill-root .ss-table th {
+  font-weight: 520;
+}
+.softskill-root .ss-table th:first-child {
+  text-align: left;
+}
+.softskill-root .ss-table thead {
+  color: var(--ss-caption);
+  background-color: #f4f7fa;
+  border-top: 1px solid #99aabc;
+  font-size: 0.89em;
+}
+.softskill-root .ss-table td:last-child {
+  color: var(--ss-blue);
+  font-weight: 660;
+}
+
+.softskill-root .ss-method ol {
+  counter-reset: step;
+}
+.softskill-root .ss-method li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.55rem;
+}
+.softskill-root .ss-method li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.12rem;
+  font-weight: 570;
+  color: var(--ss-blue);
+  font-variant-numeric: tabular-nums;
+}
+.softskill-root .ss-method li + li {
+  margin-top: 1.85rem;
+}
+.softskill-root .ss-method h3 {
+  font-size: 1.34rem;
+}
+.softskill-root .ss-method p {
+  margin-top: 0.4rem;
+}
+.softskill-root .ss-environments td:is(:first-of-type, :last-child) {
+  width: 28%;
+}
+.softskill-root .ss-surface-score {
+  display: grid;
+  grid-template-columns: 1fr 3.6rem;
+  align-items: center;
+  gap: 0.8rem;
+  white-space: nowrap;
+}
+.softskill-root .ss-surface-score > span {
+  display: block;
+  background: #e9eef4;
+  height: 0.4rem;
+}
+.softskill-root .ss-surface-score > span > span {
+  display: block;
+  height: 100%;
+  background: #75879b;
+}
+.softskill-root td:last-child .ss-surface-score > span > span {
+  background: var(--ss-blue);
+}
+.softskill-root :is(.ss-transfer, .ss-interaction) {
+  margin-top: 4.2rem;
+}
+.softskill-root .ss-people {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 1rem clamp(1.5rem, 3vw, 2.6rem);
+  margin-top: 1.65rem;
+  align-items: end;
+}
+.softskill-root .ss-people .ss-birthday {
+  grid-row: 1 / 3;
+}
+.softskill-root .ss-birthday figcaption {
+  font-size: 1rem;
+  color: var(--ss-ink);
+  font-weight: 600;
+}
+/* Balance the two exposures in the page without changing the source videos. */
+.softskill-root .ss-birthday video {
+  filter: brightness(1.4) contrast(0.96);
+}
+.softskill-root .ss-handshake video:not(:fullscreen) {
+  filter: brightness(0.64);
+}
+.softskill-root .ss-people p {
+  align-self: center;
+  margin: 0;
+  line-height: 1.55;
+  font-size: clamp(0.91rem, 1.25vw, 1rem);
+}
+.softskill-root .ss-demo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #091222;
+  border-radius: 0.72rem;
+  object-fit: contain;
+}
+.softskill-root #policy-rollouts .ss-demo {
+  width: min(100%, 62rem, max(36rem, 112svh));
+  margin-inline: auto;
+}
+.softskill-root .ss-demo-retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  font-size: 0.9rem;
+}
+.softskill-root .ss-demo-retry button {
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  color: var(--ss-ink);
+  background: white;
+  font-weight: 600;
+}
+.softskill-root .ss-demo-retry a {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .softskill-root .ss-people {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    margin-top: 1rem;
   }
-  .inner-m {
+  .softskill-root .ss-people p {
+    grid-row: 1;
+  }
+  .softskill-root .ss-people .ss-birthday {
+    grid-row: auto;
+  }
+  .softskill-root .ss-people .ss-handshake {
+    width: min(82%, 29rem);
+    margin-top: 0.6rem;
+  }
+}
+.softskill-root .ss-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 2.5rem 0;
+  color: var(--ss-muted);
+}
+
+/* Keep the site's back-to-top control outside the article text on smaller screens. */
+@media (max-width: 1200px) {
+  header:has(+ main .softskill-root) > .fixed.bottom-0 {
+    margin-right: 0.2rem;
+  }
+}
+@media (max-width: 900px) {
+  .softskill-root .ss-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .softskill-root .ss-tests .ss-diagram img {
+    height: auto;
+    max-height: 23rem;
+  }
+  .softskill-root .ss-demonstrations img {
+    width: min(23rem, 100%);
+    margin: auto;
+  }
+  .softskill-root .ss-intro-split {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .softskill-root .ss-navigation {
+    right: 1.3rem;
+    gap: 1.05rem;
+  }
+  .softskill-root .ss-metrics a + a {
+    padding-left: 1.1rem;
+  }
+}
+@media (max-width: 767px) {
+  header:has(+ main .softskill-root) > .fixed.bottom-0 {
+    inset: 1.375rem 4.5rem auto auto;
+    margin: 0;
+  }
+  .softskill-root .ss-navigation {
+    display: none;
+  }
+  .softskill-root {
+    --ss-width: 90%;
+  }
+  .softskill-root .ss-metrics {
+    padding-block: 1.5rem;
+    gap: 1.12rem;
+    grid-template-columns: 1fr;
+  }
+  .softskill-root .ss-metrics a + a {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .softskill-root .ss-metrics a {
+    display: grid;
+    padding: 0;
+    grid-template-columns: 7.15rem 1fr;
+    gap: 0.8rem;
+    align-items: center;
+    text-wrap: pretty;
+  }
+  .softskill-root .ss-metrics strong {
+    font-size: 1.57rem;
+  }
+  .softskill-root [data-slot="tabs-list"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .softskill-root [data-slot="tabs-trigger"] {
+    padding: 0.75rem 0;
+    font-size: clamp(0.78rem, 3.4vw, 0.93rem);
+  }
+  .softskill-root .ss-task-switch[data-slot="tabs-list"] {
+    gap: clamp(0.3rem, 1.45vw, 0.65rem);
+    margin-bottom: 0;
+  }
+  .softskill-root .ss-task-switch [data-slot="tabs-trigger"] {
+    min-height: 2.82rem;
+    padding: 0.6rem 0.15rem;
+    font-size: clamp(0.75rem, 3.35vw, 0.95rem);
+    border-radius: 0.6rem;
+    white-space: nowrap;
+  }
+  .softskill-root .ss-task-switch [data-slot="tabs-trigger"]:nth-child(2) {
+    flex-basis: 15.2rem;
+  }
+  .softskill-root .ss-task-summary {
+    margin-top: 1.85rem;
+  }
+  .softskill-root .ss-frames figcaption span {
+    margin-right: 0.1rem;
+  }
+  .softskill-root #primitives [data-slot="tabs-trigger"] {
+    padding-inline: 0.35rem;
+  }
+  .softskill-root .ss-frames-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .softskill-root .ss-frames,
+  .softskill-root .ss-grasps {
+    gap: 0.55rem;
+  }
+  .softskill-root figcaption {
+    font-size: 0.78rem;
+  }
+  .softskill-root .ss-grasps img {
+    aspect-ratio: 0.96;
+  }
+  .softskill-root .ss-grasps figcaption {
+    padding-bottom: 0.7rem;
+  }
+  .softskill-root .ss-diagram {
+    padding: 0.52rem;
+  }
+  .softskill-root .ss-diagram svg {
+    height: 20px;
+    width: 20px;
+    padding: 2px;
+  }
+  .softskill-root .ss-table {
+    font-size: clamp(0.74rem, 3.2vw, 0.92rem);
+  }
+  .softskill-root .ss-environments td:is(:first-of-type, :last-child) {
+    width: auto;
+  }
+  .softskill-root .ss-table :is(th, td) {
+    padding: 0.8rem 0.3rem;
+  }
+  .softskill-root .ss-surface-score {
+    display: block;
+  }
+  .softskill-root .ss-surface-score > span {
+    display: none;
+  }
+  .softskill-root :is(.ss-transfer, .ss-interaction, .ss-demonstrations, .ss-tests) {
+    margin-top: 2.8rem;
+  }
+}
+@media (max-width: 520px) {
+  .softskill-root .ss-frames-2 {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  .softskill-root #policy-rollouts .ss-frames-3 {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .softskill-root #policy-rollouts .ss-frames-3 figure {
+    display: grid;
+    grid-template-columns: 57% 1fr;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .softskill-root #policy-rollouts .ss-frames-3 figcaption {
+    margin: 0;
+  }
+}
+/* Frame inspection and full-size, keyboard-accessible sequences. */
+.softskill-root .ss-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+.softskill-root .ss-grasps .ss-photo:focus-visible {
+  outline-offset: -3px;
+}
+.softskill-root .ss-photo svg {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.44rem;
+  background: rgb(255 255 255 / 93%);
+  color: var(--ss-ink);
+  border: 1px solid #182e4814;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #0c1d351a;
+  opacity: 0;
+}
+.softskill-root .ss-photo:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+.softskill-root figure:has(.ss-photo:is(:hover, :focus-visible)) figcaption {
+  color: var(--ss-blue);
+}
+.softskill-root .ss-grasps figure:has(:is(:hover, :focus-visible)) {
+  border-color: #88a9cf;
+}
+html:has(.ss-viewer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.softskill-root .ss-viewer {
+  width: min(94vw, 64rem, 132dvh);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border-radius: 0.8rem;
+  color: var(--ss-ink);
+  background: #fff;
+  box-shadow: 0 24px 96px #0d213647;
+  overscroll-behavior: contain;
+}
+.softskill-root .ss-viewer::backdrop {
+  background: rgb(9 19 33 / 76%);
+  backdrop-filter: blur(8px);
+}
+.softskill-root .ss-slides {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+.softskill-root .ss-slides img {
+  width: 100%;
+  height: 100%;
+  grid-area: 1 / 1;
+  object-fit: contain;
+}
+.softskill-root .ss-slides [aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.softskill-root .ss-viewer-legend {
+  padding: clamp(0.7rem, 2vw, 1.2rem) clamp(0.7rem, 2.1vw, 1.6rem);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.softskill-root .ss-viewer-legend p {
+  margin: 0 auto 0 0;
+  color: var(--ss-ink);
+  font-size: clamp(0.88rem, 1.4vw, 1.08rem);
+  font-weight: 550;
+  line-height: 1.45;
+}
+.softskill-root .ss-viewer-legend span {
+  margin-right: 0.9rem;
+  color: var(--ss-blue);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.softskill-root .ss-viewer button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--ss-rule);
+  color: var(--ss-ink);
+}
+.softskill-root .ss-viewer .ss-close {
+  position: absolute;
+  z-index: 1;
+  top: 0.8rem;
+  right: 0.8rem;
+  box-shadow: 0 1px 8px #0c1d3522;
+}
+.softskill-root .ss-viewer button:hover {
+  color: white;
+  background-color: var(--ss-blue);
+  border-color: var(--ss-blue);
+}
+@media (max-width: 600px) {
+  .softskill-root .ss-viewer-legend span {
+    display: block;
+  }
+}
+@media (hover: none) {
+  .softskill-root .ss-photo svg {
+    width: 1.28rem;
+    height: 1.28rem;
+    right: 0.3rem;
+    bottom: 0.3rem;
+    padding: 0.24rem;
+    opacity: 0.9;
+  }
+}
+
+/* Hover cues follow the observation, keeping its caption and values in place. */
+@media (hover: hover) and (pointer: fine) {
+  .softskill-root .ss-metrics a::before {
     position: absolute;
-    bottom: 0px;
-    left: 50%;
-    width: 100%;
-
-    transform: translateX(-50%);
+    content: "";
+    z-index: -1;
+    inset: -0.8rem 0;
+    background: radial-gradient(
+      11rem circle at var(--ss-x, 50%) var(--ss-y, 50%),
+      #ffeedb 0%,
+      transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
   }
-  margin: 0 auto;
+  .softskill-root .ss-metrics a:hover::before {
+    opacity: 0.74;
+  }
+  .softskill-root .ss-metrics a:hover {
+    color: var(--ss-ink);
+  }
+  .softskill-root .ss-table tbody tr:hover {
+    background: #eff5fc;
+    box-shadow: inset 3px 0 var(--ss-blue);
+  }
+  .softskill-root .ss-details summary:hover,
+  .softskill-root .ss-success:hover strong {
+    color: var(--ss-accent);
+  }
+  .softskill-root .ss-method li:hover h3 {
+    color: var(--ss-blue);
+  }
+  .softskill-root .ss-method li:hover::before {
+    color: var(--ss-accent);
+  }
+  .softskill-root .ss-diagram:hover {
+    border-color: #99b4d2;
+    box-shadow: 0 8px 24px #2046690d;
+  }
 }
 
-.softskill-root .bd {
-  background: #bbbbbb;
-  height: 10px;
-  margin: 10px 0;
-}
-.softskill-root .carouselItem {
-  .card {
-    height: 540px;
-    padding: 40px 4px !important;
-    box-sizing: border-box;
-    .cardContent {
-      width: 100%;
-      height: 100%;
-      p,
-      video {
-        width: 100%;
-        height: 100%;
-      }
-      .bg-card {
-        transform: scale(1);
-      }
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root :is(a, button, strong, h3, figcaption, summary),
+  .softskill-root .ss-method li::before {
+    transition:
+      color 185ms ease,
+      background-color 210ms ease,
+      border-color 210ms ease,
+      box-shadow 240ms ease,
+      transform 280ms var(--ss-ease);
+  }
+  .softskill-root :is(.ss-navigation a, [role="tab"])::after {
+    transition: transform 320ms var(--ss-ease);
+  }
+  .softskill-root :is(.ss-actions svg, .ss-diagram svg),
+  .softskill-root .ss-details summary::before {
+    transition:
+      transform 300ms var(--ss-ease),
+      color 180ms,
+      background-color 180ms;
+  }
+  .softskill-root .ss-metrics a::before {
+    transition: opacity 240ms ease;
+  }
+  .softskill-root .ss-metrics strong {
+    transition:
+      color 200ms ease,
+      transform 340ms var(--ss-ease);
+  }
+  .softskill-root .ss-table tbody tr {
+    transition:
+      box-shadow 180ms ease,
+      background-color 180ms ease;
+  }
+  .softskill-root .ss-grasps figure {
+    transition: border-color 200ms;
+  }
+  .softskill-root .ss-photo img {
+    transition: transform 520ms var(--ss-ease);
+  }
+  .softskill-root .ss-photo svg {
+    transition:
+      transform 280ms var(--ss-ease),
+      opacity 180ms;
+  }
+  .softskill-root .ss-photo:active img {
+    transform: scale(1.015);
+  }
+  .softskill-root :is(.ss-task-switch button, .ss-actions a, .ss-viewer button):active {
+    transform: scale(0.975);
+  }
+  .softskill-root .ss-slides img {
+    transition: opacity 245ms ease;
+  }
+  .softskill-root .ss-viewer[open] {
+    animation: ss-open 310ms var(--ss-ease);
+  }
+  .softskill-root .ss-viewer[open]::backdrop {
+    animation: ss-backdrop 260ms ease;
+  }
+
+  /* The hidden panels remain ready for a quick reversal, including mid-fade. */
+  .softskill-root .ss-stack > [role="tabpanel"] {
+    transition:
+      opacity 270ms var(--ss-ease) 35ms,
+      transform 390ms var(--ss-ease),
+      visibility 0s;
+  }
+  .softskill-root .ss-stack > [aria-hidden="true"] {
+    transform: translateX(-0.75rem);
+    transition:
+      opacity 180ms ease-in,
+      transform 260ms ease,
+      visibility 0s 180ms;
+  }
+  .softskill-root .ss-stack > [aria-hidden="false"] ~ [aria-hidden="true"] {
+    transform: translateX(0.75rem);
+  }
+  .softskill-root .ss-stack .ss-success > div > div {
+    transform-origin: left;
+    transition: transform 490ms var(--ss-ease) 80ms;
+  }
+  .softskill-root .ss-stack > [aria-hidden="true"] .ss-success > div > div {
+    transform: scaleX(0);
+    transition: transform 0s 180ms;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .softskill-root .ss-details {
+      interpolate-size: allow-keywords;
+      transition: padding-bottom 270ms var(--ss-ease);
+    }
+    .softskill-root .ss-details::details-content {
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        height 300ms var(--ss-ease),
+        opacity 230ms ease,
+        content-visibility 300ms allow-discrete;
+    }
+    .softskill-root .ss-details[open]::details-content {
+      height: auto;
+      opacity: 1;
     }
   }
 }
-
-/* User study carousel: make card ratio match landscape videos */
-.softskill-root .user-study-carousel .carouselItem .card {
-  height: auto;
-  padding: 12px 4px !important;
-}
-
-.softskill-root .user-study-carousel .carouselItem .card .cardContent {
-  height: auto;
-}
-
-.softskill-root .user-study-carousel .carouselItem .card .cardContent video {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  -webkit-transform: translate3d(0, 0, 0);
-  transform: translate3d(0, 0, 0);
-}
-
-/*
- * WeChat / iOS WebView: <video> often fails to paint when ancestors use opacity,
- * transform, or filter. Use a dimming overlay (::after) instead of lowering card opacity.
- */
-.softskill-root .user-study-carousel [data-slot="carousel-item"] .card {
-  position: relative;
-  overflow: hidden;
-  opacity: 1;
-  transform: none;
-  filter: none;
-  transition: box-shadow 260ms ease;
-}
-
-.softskill-root .user-study-carousel [data-slot="carousel-item"]:not([data-active="true"]) .card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgba(0, 0, 0, 0.48);
-  pointer-events: none;
-  z-index: 2;
-  transition: opacity 260ms ease;
-}
-
-.softskill-root .user-study-carousel [data-slot="carousel-item"][data-active="true"] .card {
-  z-index: 2;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 20px 42px rgba(0, 0, 0, 0.55);
-}
-
-.softskill-root .user-study-carousel [data-slot="carousel-item"]:not([data-active="true"]) .card {
-  box-shadow: none;
-}
-
-.softskill-root .user-study-carousel [data-slot="carousel-item"] .card .cardContent {
-  position: relative;
-  z-index: 1;
-}
-
-.softskill-root .user-study-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  line-height: 1.12;
-  letter-spacing: 0.01em;
-  font-family: "Exo 2", "Avenir Next", "Segoe UI", sans-serif;
-  text-shadow: 0 1px 8px rgba(10, 20, 45, 0.35);
-}
-
-.softskill-root .user-study-label .label-type {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #9fb7e8;
-  opacity: 0.95;
-}
-
-.softskill-root .user-study-label .label-task {
-  font-size: 17px;
-  font-weight: 750;
-  letter-spacing: 0.01em;
-  color: #eef4ff;
-}
-
-.softskill-root .user-study-label .label-phase {
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  color: #7f97c8;
-  opacity: 0.95;
-}
-
-@media (min-width: 768px) {
-  .softskill-root .user-study-label .label-type {
-    font-size: 11px;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-actions a:hover svg {
+    transform: translateX(2px);
   }
-
-  .softskill-root .user-study-label .label-task {
-    font-size: 20px;
+  .softskill-root .ss-actions a + a:hover svg {
+    transform: translateY(3px);
   }
-
-  .softskill-root .user-study-label .label-phase {
-    font-size: 12px;
+  .softskill-root .ss-metrics a:hover strong {
+    transform: translateY(-3px);
+  }
+  .softskill-root .ss-task-switch button:hover:not(:active) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #203c941c;
+  }
+  .softskill-root .ss-photo:hover:not(:active) img {
+    transform: translate(var(--ss-pan-x, 0%), var(--ss-pan-y, 0%)) scale(1.08);
+  }
+  .softskill-root .ss-photo:not(:is(:hover, :focus-visible)) svg {
+    transform: translateY(4px);
   }
 }
-
-/* Mobile: keep arrows on-screen; card/video avoid transform (see WeChat note above) */
-@media (max-width: 767px) {
-  .softskill-root .user-study-carousel [data-slot="carousel-item"][data-active="true"] .card {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18),
-      0 12px 28px rgba(0, 0, 0, 0.45);
+@keyframes ss-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.982);
   }
-
-  .softskill-root button[data-slot="carousel-previous"] {
-    left: 2px;
+}
+@keyframes ss-backdrop {
+  from {
+    opacity: 0;
   }
-
-  .softskill-root button[data-slot="carousel-next"] {
-    right: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.softskill-root) {
+    scroll-behavior: auto;
   }
 }

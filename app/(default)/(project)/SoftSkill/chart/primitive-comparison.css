@@ -1,0 +1,210 @@
+.softskill-root .ss-controls-chart {
+  --bar-blue: #304f92;
+  --bar-light: #cfdef1;
+  --axis: 3rem;
+  --plot-height: clamp(11.5rem, 16vw, 14rem);
+  margin-top: 1.8rem;
+  border-top: 1px solid var(--ss-rule);
+  padding-top: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.87rem;
+  line-height: 1.35;
+  container-type: inline-size;
+}
+.softskill-root .ss-control-heading,
+.softskill-root .ss-control-count,
+.softskill-root .ss-control-key,
+.softskill-root .ss-controls-chart figcaption {
+  display: flex;
+  align-items: center;
+}
+.softskill-root .ss-control-heading {
+  gap: 1.3rem;
+  font-weight: 540;
+  margin-bottom: 1.65rem;
+}
+.softskill-root .ss-control-heading strong {
+  margin-right: auto;
+  font-size: 1rem;
+  letter-spacing: -0.025em;
+  font-weight: 630;
+}
+.softskill-root .ss-control-key {
+  gap: 0.45rem;
+}
+.softskill-root .ss-control-key::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.15rem;
+  background: var(--bar-light);
+}
+.softskill-root .ss-control-key:last-of-type::before {
+  background: var(--bar-blue);
+}
+.softskill-root .ss-control-plot {
+  position: relative;
+  padding-left: var(--axis);
+}
+.softskill-root .ss-control-axis {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--plot-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ss-caption);
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+.softskill-root .ss-control-axis span {
+  display: flex;
+  height: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.62rem;
+}
+.softskill-root .ss-control-axis span::after {
+  content: "";
+  width: calc(100% - var(--axis));
+  border-top: 1px solid #dde5ed;
+}
+.softskill-root .ss-control-axis span:last-child::after {
+  border-color: #92a5ba;
+}
+.softskill-root .ss-control-pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.softskill-root .ss-control-pair {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8%;
+  height: var(--plot-height);
+  isolation: isolate;
+  padding: 0;
+  background: #8192a209;
+  color: var(--ss-ink);
+}
+.softskill-root .ss-control-pair:last-child {
+  background: #487ac00d;
+  border-left: 1px dashed #bdcbdb;
+}
+.softskill-root .ss-control-pair::before {
+  position: absolute;
+  content: "";
+  inset: 0 0 -2rem;
+  background: #497edf14;
+  opacity: 0;
+  z-index: -1;
+}
+.softskill-root .ss-control-pair[data-highlight="true"]::before {
+  opacity: 1;
+}
+.softskill-root .ss-control-pair:focus-visible {
+  outline-offset: 1px;
+  z-index: 1;
+}
+.softskill-root .ss-control-bar {
+  position: relative;
+  width: 32%;
+  max-width: 3.2rem;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background: var(--bar-light);
+  transform-origin: bottom;
+}
+.softskill-root .ss-control-bar:nth-child(2) {
+  background: var(--bar-blue);
+  color: var(--bar-blue);
+}
+.softskill-root .ss-control-bar span {
+  position: absolute;
+  inset: auto 0 calc(100% + 0.32rem);
+  display: flex;
+  justify-content: center;
+  font-size: clamp(0.68rem, 3cqi, 0.94rem);
+  font-weight: 610;
+  letter-spacing: -0.025em;
+}
+.softskill-root .ss-control-pair[data-highlight="true"] .ss-control-bar {
+  background: #acccf1;
+  box-shadow: 0 3px 9px #1c44641c;
+}
+.softskill-root .ss-control-pair[data-highlight="true"] .ss-control-bar:nth-child(2) {
+  background: #1c4699;
+}
+.softskill-root .ss-control-demos {
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: 0.55rem 0;
+  color: var(--ss-muted);
+  font-size: 0.81rem;
+}
+.softskill-root .ss-control-task {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  text-align: center;
+  margin: 2.15rem 0 0 var(--axis);
+  font-weight: 600;
+}
+.softskill-root .ss-control-task span {
+  padding-top: 0.42rem;
+  margin-inline: 0.33rem;
+  border-top: 1px solid #bbc9d9;
+}
+.softskill-root .ss-controls-chart figcaption {
+  min-height: 2.5rem;
+  margin: 0.85rem 0 0;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--ss-rule);
+  font-size: 0.81rem;
+}
+.softskill-root .ss-control-count {
+  gap: 1rem;
+}
+.softskill-root .ss-control-count strong {
+  color: var(--ss-blue);
+  font-weight: 600;
+}
+@container (max-width: 390px) {
+  .softskill-root .ss-control-heading {
+    gap: 0.75rem;
+    font-size: 0.73rem;
+  }
+  .softskill-root .ss-control-heading strong {
+    font-size: 0.82rem;
+  }
+  .softskill-root .ss-control-key {
+    gap: 0.28rem;
+  }
+  .softskill-root .ss-control-count {
+    gap: 0.57rem;
+  }
+  .softskill-root .ss-control-axis,
+  .softskill-root .ss-control-task,
+  .softskill-root .ss-control-demos,
+  .softskill-root .ss-controls-chart figcaption {
+    font-size: 0.73rem;
+  }
+  .softskill-root .ss-control-plot,
+  .softskill-root .ss-control-task {
+    --axis: 2.34rem;
+  }
+  .softskill-root .ss-control-axis span {
+    gap: 0.3rem;
+  }
+  .softskill-root .ss-control-pair {
+    gap: 14%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .softskill-root .ss-control-bar,
+  .softskill-root .ss-control-pair::before {
+    transition:
+      background-color 220ms,
+      box-shadow 220ms,
+      opacity 200ms;
+  }
+}
