@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A Booster K1 humanoid dives for hand-thrown balls, gets up after the dive and returns to the goal. It saved over 70% of live shots on the real robot.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery">
+<meta property="og:description" content="A Booster K1 humanoid dives for hand-thrown balls, gets up after the dive and returns to the goal.">
+<meta property="og:image" content="https://opendrivelab.com/Dive2Rise/media/hero.jpg">
+<meta property="og:url" content="https://opendrivelab.com/Dive2Rise/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="K1 Goalkeeper">
+  <a class="nav-title" href="#top">From Dive to Rise</a>
+  <div class="explore">
+    <button class="pill out" id="exploreBtn" type="button" aria-expanded="false" aria-controls="exploreMenu">Contents</button>
+    <div class="explore-menu" id="exploreMenu" hidden>
+      <a href="#video">Video Summary</a>
+      <a href="#demo">Interactive Demo</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#real">Real Robot</a>
+      <a href="#sim">Simulation Results</a>
+      <a href="#limits">Limitations</a>
+      <a href="#cite">BibTeX</a>
+    </div>
+  </div>
+  <a class="pill out hide-sm" href="https://github.com/OpenDriveLab/Dive2Rise" id="codeLink" target="_blank" rel="noopener">Code</a>
+  <a class="pill solid" href="#demo">Demo</a>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/hero.mp4" data-mirror="13.4" poster="media/hero.jpg" muted loop playsinline preload="none"></video>
+  </div>
+  <span class="hero-tag" id="heroTag" aria-hidden="true">Mirrored</span>
+  <div class="hero-in">
+    <h1 class="title"><span class="t1 rv"><span>From Dive</span> <span>to Rise</span></span><span class="t2 rv">Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery</span></h1>
+    <p class="authors rv">Shihe Zhou<sup>1</sup> · Yichao Zhong<sup>2</sup> · Haoguang Mai<sup>2</sup> · Zhiqiang Zhang<sup>3</sup> · Hongyang Li<sup>2</sup> · Zhenjie Yang<sup>2</sup></p>
+    <p class="affils rv"><span><sup>1</sup>Tsinghua University</span><span><sup>2</sup>The University of Hong Kong</span><span><sup>3</sup>Booster Robotics</span></p>
+    <div class="hero-foot rv">
+      <div class="logos"><img src="logos/booster.png" alt="Booster Robotics"><img class="hku" src="logos/hku.png" alt="The University of Hong Kong"><img src="logos/opendrivelab.png" alt="OpenDriveLab"></div>
+      <div class="ctas"><a class="cta ghost" href="https://github.com/OpenDriveLab/Dive2Rise" target="_blank" rel="noopener">Code</a><a class="cta ghost" href="#" data-film>Watch the video</a><a class="cta" href="#demo">Try the demo</a></div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#video" aria-label="Scroll down"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+</section>
+
+<!-- VIDEO SUMMARY -->
+<section class="sec band" id="video">
+  <div class="wrap-mid">
+    <h2 class="hl-head rv">Video Summary</h2>
+    <div class="ph r169 vsum rv">
+      <video controls playsinline preload="none" data-src="https://opendrivelab.github.io/Dive2Rise/media/film.mp4" poster="media/film.jpg" aria-label="Video summary of the project."></video>
+    </div>
+  </div>
+</section>
+
+<!-- WEB DEMO -->
+<section class="sec" id="demo">
+  <div class="wrap-copy story-head">
+    <h2 class="hx rv">Interactive Demo</h2>
+    <p class="lede rv">The save and get-up policies run in MuJoCo in your browser. It does not need a GPU. <b>Click the goal to shoot.</b></p>
+    <p class="more rv"><a href="https://opendrivelab.github.io/Dive2Rise/demo/index.html?simple=1" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">›</span></a> · <a href="https://opendrivelab.github.io/Dive2Rise/demo/index.html" target="_blank" rel="noopener">Full version with all controls <span aria-hidden="true">›</span></a></p>
+  </div>
+  <div class="wrap rv">
+    <div class="demo-box" id="demoBox" data-demo="https://opendrivelab.github.io/Dive2Rise/demo/index.html?simple=1&amp;auto=1">
+      <img src="media/sim_saves.jpg" alt="The simulated K1 in front of the goal." loading="lazy">
+      <button class="demo-start" id="demoStart" type="button"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>Start the demo</button>
+      <div class="demo-msg" id="demoMsg" hidden><p>The demo needs a web server. Browsers do not run it from a file opened on disk.</p><p>In this folder, run <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000/</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABSTRACT -->
+<section class="sec band" id="abstract">
+  <div class="wrap-copy">
+    <h2 class="hl-head rv">Abstract</h2>
+    <p class="abstract rv">Humanoid goalkeeping needs fast ball prediction, dynamic whole-body saves that may end on the ground, and a way back up for the next shot. We present a goalkeeping system for the Booster K1 humanoid that dives for hand-thrown balls, gets up after the dive, and hands over to walking, without motion capture and without a camera in the loop. A LiDAR behind the goal tracks the ball and three markers on the robot. A ballistic χ<sup>2</sup> test finds the moment the ball leaves the thrower's hand, and only then does a Kalman filter predict where and when the ball will cross the save plane; this avoids the metre-level errors caused by the in-hand acceleration. The save policy is trained with PPO in simulation on shots over the whole goal, uses an adversarial motion prior built from human goalkeeper dives, and sees only the IMU, its joints and the predicted crossing point. Replaying real commands in simulation showed that the real arms reach their targets <span class="nw">40–100&#8239;ms</span> later than in simulation; fine-tuning with randomized action delay, arm inertia, arm friction and PD gains reduces the goals conceded in a simulator calibrated to this lag from 21–25 to 0–1 per 200 shots. The get-up policy is a sensor-only DAgger student of a privileged world-model tracking teacher that follows six human get-up clips; motion matching selects the clip and the start frame from any post-dive pose. Through the deployed program in simulation, the robot concedes one goal in 400 shots with the calibrated lag and stands up in all 60 save-and-get-up trials; on the real robot, <b>it saved over 70% of live shots.</b></p>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec night" id="method">
+  <div class="wrap-copy story-head">
+    <h2 class="hx rv">Method</h2>
+    <p class="lede rv">A LiDAR next to the goal tracks the ball and the robot. <b>Everything else runs on the robot.</b></p>
+  </div>
+  <div class="wrap steps">
+    <div class="split step">
+      <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/m_perception.mp4" poster="media/m_perception.jpg" muted loop playsinline preload="none" aria-label="Real LiDAR points of a throw. The points in the hand are ignored and the predicted crossing point settles."></video></div>
+      <div class="rv"><span class="n">1</span><h3>Ball prediction</h3>
+        <p>We detect when the ball leaves the hand and ignore the points before that. <b>A Kalman filter then predicts where the ball will cross the goal.</b></p>
+        <p>While the ball is in the hand it accelerates strongly, and a filter that uses these points can be off by metres. Waiting for the release costs about 90 ms and brings the error down to about 6 cm.</p></div>
+    </div>
+    <div class="split rev step">
+      <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/m_localise.mp4" poster="media/m_localise.jpg" muted loop playsinline preload="none" aria-label="Robot localisation from three reflective markers in the LiDAR point cloud."></video></div>
+      <div class="rv"><span class="n">2</span><h3>Robot localisation</h3>
+        <p>The same LiDAR sees <b>three reflective markers</b> on the robot and gives its position and heading, so the predicted crossing point is given relative to the robot.</p></div>
+    </div>
+    <div class="split step">
+      <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/m_shots.mp4" poster="media/m_shots.jpg" muted loop playsinline preload="none" aria-label="Training shots spread over the whole goal."></video></div>
+      <div class="rv"><span class="n">3</span><h3>Save policy</h3>
+        <p>The policy is trained with <b>PPO in simulation</b> on shots across the whole goal. It uses a motion prior from human goalkeepers.</p>
+        <p>It sees the IMU, the joint states, its last action and the predicted crossing point. It never sees the true ball state.</p></div>
+    </div>
+    <div class="split rev step">
+      <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/m_sim2real.mp4" poster="media/m_sim2real.jpg" muted loop playsinline preload="none" aria-label="Real and simulated robots replaying the same commands, in nominal and in calibrated simulation. The real arms lag behind."></video></div>
+      <div class="rv"><span class="n">4</span><h3>Sim-to-real fine-tuning</h3>
+        <p>We replayed the commands of four real saves in simulation. <b>The real arms reached their targets 40–100 ms later</b>, the legs about 20 ms later.</p>
+        <p>We then fine-tuned the save policy with 0–2 steps of action delay and randomised arm armature, arm friction and PD gains (±15%).</p></div>
+    </div>
+    <div class="split step">
+      <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/m_getup.mp4" poster="media/m_getup.jpg" muted loop playsinline preload="none" aria-label="Six human get-up clips, then the robot tracking one of them."></video></div>
+      <div class="rv"><span class="n">5</span><h3>Get-up policy</h3>
+        <p>A SuperMimic teacher tracks <b>six human get-up clips</b> and uses privileged state. We distil it with DAgger into a student that uses only the IMU, joint states and its last action. Motion matching picks the clip and the start frame.</p>
+        <p>Our get-up policies trained without reference motions relied on the feet sliding and got stuck on the real floor. The tracking policy stands up with foot friction from 0.8 to 1.5 in simulation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL ROBOT -->
+<section class="sec band clip" id="real" aria-label="Real robot">
+  <div class="wrap-copy story-head">
+    <h2 class="hx rv">Real Robot</h2>
+    <p class="lede rv">Live shots thrown by hand. <b>The robot saved over 70% of them.</b></p>
+  </div>
+  <div class="track" id="hlTrack" aria-roledescription="carousel">
+    <article class="hcard" aria-roledescription="slide" aria-label="1 of 3">
+      <h3>Saves to all four corners</h3>
+      <div class="ph"><video data-src="https://opendrivelab.github.io/Dive2Rise/media/grid.mp4" poster="media/grid.jpg" muted playsinline preload="none" aria-label="Four real saves, one to each corner of the goal, side by side."></video></div>
+    </article>
+    <article class="hcard" aria-roledescription="slide" aria-label="2 of 3">
+      <h3>Save, then get up and stand</h3>
+      <div class="ph"><video data-src="https://opendrivelab.github.io/Dive2Rise/media/real22.mp4" poster="media/real22.jpg" muted playsinline preload="none" aria-label="Real shot 22: the robot dives, saves, gets up and stands in the goal."></video></div>
+    </article>
+    <article class="hcard" aria-roledescription="slide" aria-label="3 of 3">
+      <h3>The same shot on the real robot and in simulation</h3>
+      <div class="ph"><video data-src="https://opendrivelab.github.io/Dive2Rise/media/compare22.mp4" poster="media/compare22.jpg" muted playsinline preload="none" aria-label="The real save next to a simulated save driven by the same recorded LiDAR data, with joint and trunk plots."></video></div>
+    </article>
+  </div>
+  <div class="pager-row">
+    <div class="pager" id="hlPager" role="group" aria-label="Choose a clip"></div>
+    <button class="playbtn" id="hlPlay" type="button" aria-label="Pause"></button>
+  </div>
+  <div class="gal" id="gal" style="margin-top:72px">
+    <figure class="gcard rv"><div class="ph"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/far_ball.mp4" poster="media/far_ball.jpg" muted loop playsinline preload="none" aria-label="Full-stretch dive for a far ball."></video></div><figcaption><b>Far ball</b>Full-stretch dive to the low corner</figcaption></figure>
+    <figure class="gcard rv"><div class="ph"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/close_ball.mp4" poster="media/close_ball.jpg" muted loop playsinline preload="none" aria-label="A ball thrown close to the robot is blocked, then the robot gets up."></video></div><figcaption><b>Close ball</b>Blocked, then the robot gets up</figcaption></figure>
+    <figure class="gcard rv"><div class="ph"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/getup_real.mp4" poster="media/getup_real.jpg" muted loop playsinline preload="none" aria-label="The real robot gets up after a far dive."></video></div><figcaption><b>Getting up</b>After a far dive, from lying on the side</figcaption></figure>
+  </div>
+  <div class="wrap arrows" id="galArrows">
+    <button class="arrow" type="button" aria-label="Previous"><svg viewBox="0 0 12 12"><path d="M8 1 3 6l5 5"/></svg></button>
+    <button class="arrow" type="button" aria-label="Next"><svg viewBox="0 0 12 12"><path d="m4 1 5 5-5 5"/></svg></button>
+  </div>
+</section>
+
+<!-- SIMULATION -->
+<section class="sec" id="sim">
+  <div class="wrap-copy story-head">
+    <h2 class="hx rv">Simulation Results</h2>
+    <p class="lede rv">The same policies and the same program as on the robot, on a model of the field.</p>
+  </div>
+  <div class="wrap split">
+    <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/sim_saves.mp4" poster="media/sim_saves.jpg" muted loop playsinline preload="none" aria-label="The same policies saving shots in simulation."></video><button class="vbtn" type="button"></button></div>
+    <div class="rv">
+      <h3>Get-up</h3>
+      <ul class="kv">
+        <li>Teacher, 600 rollouts<b>0 falls</b></li>
+        <li>Random drops<b>97 / 100</b></li>
+        <li>Lying face down / face up<b>30 / 30 · 30 / 30</b></li>
+        <li>Save, then get up<b>60 / 60</b></li>
+        <li>Poses from real falls, friction 0.8–1.5<b>18 / 18</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap-mid duo" style="margin-top:80px">
+    <figure class="tile rv" style="margin:0">
+      <h3>Delay compared with simulation</h3>
+      <p class="sub">Open-loop replay of four real saves</p>
+      <div class="bars" role="img" aria-label="Legs: about 20 ms later than in simulation. Arms: 40 to 100 ms later.">
+        <div class="bar"><div class="k"><b>Legs</b></div><div class="t" title="Legs: about 20 ms (one control step)" style="--w:13.3%"><i></i><span>~20 ms</span></div></div>
+        <div class="bar hi"><div class="k"><b>Arms</b></div><div class="t" title="Arms: 40–100 ms" style="--l:26.7%;--w:40%"><i></i><span>40–100 ms</span></div></div>
+      </div>
+      <div class="axis"><span></span><div><span>0</span><span>75</span><span>150 ms</span></div></div>
+      <p class="note">Best fit: one control step of delay, 10× arm armature and 0.2 N·m arm friction.</p>
+    </figure>
+    <figure class="tile rv" style="margin:0">
+      <h3>Goals conceded in calibrated simulation</h3>
+      <p class="sub">200 shots, two seeds. Lower is better.</p>
+      <div class="bars" role="img" aria-label="Before fine-tuning: 21 and 25 goals. After fine-tuning: 0 and 1.">
+        <div class="bar"><div class="k"><b>Before</b></div><div class="t" title="Before fine-tuning: 21 / 25 goals" style="--w:76.7%"><i></i><span>21 / 25</span></div></div>
+        <div class="bar hi"><div class="k"><b>After</b></div><div class="t" title="After fine-tuning: 0 / 1 goals" style="--w:1.7%"><i></i><span>0 / 1</span></div></div>
+      </div>
+      <div class="axis"><span></span><div><span>0</span><span>15</span><span>30 goals</span></div></div>
+      <p class="note">Calibrated simulation: the fitted delay, arm armature and friction from the replay.</p>
+    </figure>
+  </div>
+</section>
+
+<!-- LIMITATIONS -->
+<section class="sec band" id="limits">
+  <div class="wrap-copy story-head">
+    <h2 class="hx rv">Limitations</h2>
+    <p class="lede rv">Some balls still get past the robot. High balls to the far corners are mostly out of its reach.</p>
+  </div>
+  <div class="wrap-mid">
+    <div class="ph r169 rv"><video class="auto" data-src="https://opendrivelab.github.io/Dive2Rise/media/failure.mp4" poster="media/failure.jpg" muted loop playsinline preload="none" aria-label="A ball passes beside the diving robot into the goal."></video><button class="vbtn" type="button"></button></div>
+    <div class="limits">
+      <div class="rv"><h4>Waiting stance</h4><p>Before the shot, the robot holds its pose with a PD controller. On soft ground, it sometimes tipped forward.</p></div>
+      <div class="rv"><h4>Lying on the side</h4><p>The human clips start face down or face up. Getting up from the side is the weakest case and can take a second try.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CITE -->
+<section class="sec cite" id="cite">
+  <div class="wrap-mid">
+    <h2 class="hl-head rv">BibTeX</h2>
+    <pre id="bib">@article{dive2rise2026,
+  title   = {From Dive to Rise: Motion-Driven Humanoid Goalkeeping
+             with Diving Saves and Whole-Body Recovery},
+  author  = {Zhou, Shihe and Zhong, Yichao and Mai, Haoguang and Zhang, Zhiqiang
+             and Li, Hongyang and Yang, Zhenjie},
+  year    = {2026}
+}</pre>
+    <button class="lnk copybtn" id="copyBib" type="button">Copy BibTeX</button>
+  </div>
+</section>
+
+</main>
+
+<dialog class="film" id="film" aria-label="Video">
+  <button class="film-x" id="filmX" type="button" aria-label="Close the video">×</button>
+  <video id="filmV" controls playsinline preload="none" data-src="https://opendrivelab.github.io/Dive2Rise/media/film.mp4" poster="media/film.jpg"></video>
+</dialog>
+
+<footer class="foot"><div class="wrap"><span>From Dive to Rise</span><span><a href="https://github.com/OpenDriveLab/Dive2Rise" target="_blank" rel="noopener">Code</a>: Apache 2.0 · Robot model © Booster Robotics</span></div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
