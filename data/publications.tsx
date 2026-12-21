@@ -85,7 +85,7 @@ export const publications: {
         description: "Dive2Rise turns a Booster K1 humanoid into a goalkeeper: it dives for hand-thrown balls tracked by LiDAR, gets back up with a whole-body policy learned from human get-up motions, and walks back into goal for the next shot.",
         keys: ['embodied_ai'],
         time: '2026.12.21',
-        timeline: ['tembodied'],
+        timeline: ['tembodied','highlight'],
     },
     {
         title: "From Pixel to Poses: Object-centric Tool Manipulation Learning from Human Demonstrations",
