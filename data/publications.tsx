@@ -71,7 +71,7 @@ export const publications: {
     
     {
         title: "From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery",
-        link: "https://github.com/OpenDriveLab/Dive2Rise",
+        link: "https://arxiv.org/abs/2612.35238",
         image: "/assets/publication/dive2rise.webp",
         author: "Shihe Zhou, Yichao Zhong, Haoguang Mai, Zhiqiang Zhang, Hongyang Li, Zhenjie Yang",
         note: "Preprint 2026",
