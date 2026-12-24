@@ -56,6 +56,8 @@ export const publications: {
     linkLabel?: string;
     image: string,
     image_sliding?: string,
+    imageFit?: "contain" | "cover",
+    imageAspectRatio?: number,
     author: string;
     authorLinks?: Record<string, string>;
     note: string;
@@ -91,6 +93,9 @@ export const publications: {
         title: "From Pixel to Poses: Object-centric Tool Manipulation Learning from Human Demonstrations",
         link: "https://github.com/OpenDriveLab/P2P-T",
         image: "https://assets.archonrobotics.tech/odl/project/P2P-T/teaser.png",
+        image_sliding: "/P2P-T/assets/teaser.png",
+        imageFit: "contain",
+        imageAspectRatio: 3595 / 1700,
         author: "Bangjun Wang, Longyan Wu, Yukun Wei, Shenghe Shao, Chaoyi Huang, Wenze Cui, Zetong Xu, Hanlin Wu, Long Chen, Yi Ma, Hongyang Li",
         note: "Preprint 2026",
         noteoption: '',
