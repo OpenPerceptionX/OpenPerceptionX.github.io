@@ -60,9 +60,9 @@
   });
   const action = document.querySelector('.action-figure');
   const stages = [
-    {score: '21.25', position: '11.21', orientation: '21.22', x: 310, width: 310},
-    {score: '47.08', position: '4.45', orientation: '13.77', x: 675, width: 300},
-    {score: '51.67', position: '3.41', orientation: '6.71', x: 1030, width: 970}
+    {score: '21.25', success: '8.75', position: '11.21', orientation: '21.22', x: 310, width: 310},
+    {score: '47.08', success: '23.75', position: '4.45', orientation: '13.77', x: 675, width: 300},
+    {score: '51.67', success: '38.75', position: '3.41', orientation: '6.71', x: 1030, width: 970}
   ];
   let stage = 0, elapsed = 0;
   function showStage(index) {
@@ -70,10 +70,12 @@
     action.querySelector('.stage-spotlight').setAttribute('x',data.x);
     action.querySelector('.stage-spotlight').setAttribute('width',data.width);
     document.querySelector('#live-score').textContent = `${data.score}%`;
+    const liveSuccess = document.querySelector('#live-success');
+    if (liveSuccess) liveSuccess.textContent = `${data.success}%`;
     document.querySelector('#live-position').innerHTML = `${data.position} <small>cm</small>`;
     document.querySelector('#live-orientation').innerHTML = `${data.orientation}<small>°</small>`;
     action.querySelectorAll('.alignment-step').forEach((b,i) => {b.classList.toggle('is-active',i === index);b.setAttribute('aria-pressed',String(i === index));});
-    document.querySelectorAll('#results .chart-row, #results .endpoint-table tbody tr').forEach((row,i) => row.classList.toggle('stage-selected',i % 3 === index));
+    document.querySelectorAll('#results [data-stage-row]').forEach(row => row.classList.toggle('stage-selected', row.dataset.stageRow === String(index)));
   }
   action.querySelectorAll('.alignment-step').forEach(b => b.addEventListener('click', () => {showStage(Number(b.dataset.stage)); elapsed = 0;}));
   setInterval(() => {

@@ -571,3 +571,27 @@ html, body { overflow-x: clip; }
  .contact-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
  .contact-links { gap: 8px 24px; }
 }
+/* v2 updates: 4-metric live strip, Unit/MLP stage rows, subtables, and Sankey failure chart. */
+.live-metrics-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 720px) { .live-metrics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.results-grid .score-column-head, .results-grid .chart-row { grid-template-columns: 142px minmax(0, 1fr) 60px; }
+.results-grid .chart-scale { margin-left: 150px; margin-right: 68px; }
+.results-grid .endpoint-table th:first-child { width: 44%; }
+@media (max-width: 600px) {
+  .results-grid .chart-card { padding: 1rem .85rem; }
+  .results-grid .score-column-head, .results-grid .chart-row { grid-template-columns: 104px minmax(0, 1fr) 48px; gap: .35rem; font-size: .78rem; }
+  .results-grid .chart-row strong { font-size: .88rem; }
+  .results-grid .chart-scale { margin-left: 110px; margin-right: 54px; }
+  .results-grid .endpoint-table th:first-child { width: 42%; font-size: .78rem; }
+  .results-grid .endpoint-table tbody td { font-size: .88rem; }
+}
+.subtable-title { margin: 1.25rem 0 .5rem; font-size: .92rem; font-weight: 650; color: var(--color-ink); }
+.disclosure > .subtable-title:first-of-type { margin-top: .5rem; }
+.task-scores-wide { min-width: 720px; }
+.task-scores-wide th:first-child { width: 22%; }
+.stage-table { min-width: 760px; }
+.stage-table th:first-child { width: 21%; }
+.stage-table th, .stage-table td { padding-inline: .3rem; font-size: .84rem; }
+.sankey-card { margin: .75rem 0 1.25rem; padding: 1rem; border: 1px solid var(--color-rule); border-radius: var(--radius-md); background: #fff; }
+.sankey-svg { display: block; width: 100%; height: auto; fill: initial; stroke: none; stroke-width: 0; }
+.sankey-card figcaption { margin-top: .85rem; color: var(--color-muted); font-size: .88rem; line-height: 1.65; }
